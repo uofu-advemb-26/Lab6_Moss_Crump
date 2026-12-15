@@ -97,8 +97,7 @@ int main( void )
     stdio_init_all();
     const char *rtos_name;
     rtos_name = "FreeRTOS";
-    semaphore = xSemaphoreCreateBinary();
-    xSemaphoreGive(semaphore);
+    semaphore = xSemaphoreCreateMutex();
     TaskHandle_t supervisor;
     xTaskCreate(supervisor_task, "SupervisorThread",
                 MAIN_TASK_STACK_SIZE, NULL, MAIN_TASK_PRIORITY, &supervisor);
