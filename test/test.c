@@ -22,6 +22,50 @@ void test_multiplication(void)
     TEST_ASSERT_TRUE_MESSAGE(z == 5, "Multiplication of two integers returned incorrect value.");
 }
 
+void test_busy_busy_same(void)
+{
+    xTaskCreate(busy_busy,"busy_busy",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
+    xTaskCreate(busy_busy,"busy_busy",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
+}
+void test_busy_yield_same(void)
+{
+    xTaskCreate(busy_yield,"busy_yield",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
+    xTaskCreate(busy_yield,"busy_yield",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
+}
+void test_busy_busy_yield_same(void)
+{
+    xTaskCreate(busy_busy,"busy_busy",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
+    xTaskCreate(busy_yield,"busy_yield",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
+}
+
+void test_busy_busy_high_first(void)
+{
+    xTaskCreate(busy_busy,"busy_busy",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 3UL, NULL); 
+    xTaskCreate(busy_busy,"busy_busy",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
+}
+void test_busy_busy_low_first(void)
+{
+    xTaskCreate(busy_busy,"busy_busy",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 1UL, NULL); 
+    xTaskCreate(busy_busy,"busy_busy",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
+}
+void test_busy_yield_dif(void)
+{
+    xTaskCreate(busy_yield,"busy_yield",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 1UL, NULL); 
+    xTaskCreate(busy_yield,"busy_yield",
+                BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
+}
+
 int main (void)
 {
     stdio_init_all();
