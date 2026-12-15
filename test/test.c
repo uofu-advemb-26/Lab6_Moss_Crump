@@ -4,9 +4,28 @@
 #include <unity.h>
 #include "unity_config.h"
 
+#include "FreeRTOS.h"
+#include "task.h"
+
+#define MAIN_TASK_PRIORITY      ( tskIDLE_PRIORITY + 2UL ) 
+#define BLINK_TASK_PRIORITY     ( tskIDLE_PRIORITY + 1UL )
+#define MAIN_TASK_STACK_SIZE configMINIMAL_STACK_SIZE
+#define BLINK_TASK_STACK_SIZE configMINIMAL_STACK_SIZE
+
+
 void setUp(void) {}
 
 void tearDown(void) {}
+
+void busy_busy(__unused void *params){
+    for(int i = 0; ; i++);
+}
+
+void busy_yield(__unused void *params){
+    for(int i = 0; ; i++){
+        taskYIELD();
+    }   
+}
 
 void test_variable_assignment()
 {
@@ -65,6 +84,8 @@ void test_busy_yield_dif(void)
     xTaskCreate(busy_yield,"busy_yield",
                 BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL); 
 }
+
+
 
 int main (void)
 {
