@@ -18,6 +18,9 @@ int count = 0;
 bool on = false;
 SemaphoreHandle_t semaphore;
 
+#define HIGH_TASK_PRIORITY      ( tskIDLE_PRIORITY + 3UL )
+#define MEDIUM_TASK_PRIORITY    ( tskIDLE_PRIORITY + 2UL )
+#define LOW_TASK_PRIORITY       ( tskIDLE_PRIORITY + 1UL )
 #define MAIN_TASK_PRIORITY      ( tskIDLE_PRIORITY + 2UL ) 
 #define BLINK_TASK_PRIORITY     ( tskIDLE_PRIORITY + 1UL )
 #define MAIN_TASK_STACK_SIZE configMINIMAL_STACK_SIZE
@@ -38,23 +41,33 @@ void main_task(__unused void *params) {
     }
 }
 
-int main( void )
-{
-    stdio_init_all();
-    const char *rtos_name;
-    rtos_name = "FreeRTOS";
+void busy_busy(__unused void *params){
+    if
+}
+
+void supervisor_task(__unused void *params){
     TaskHandle_t task, blink1, blink2, blink3;
-    semaphore = xSemaphoreCreateBinary();
     xTaskCreate(blink_task, "BlinkThread",
                 BLINK_TASK_STACK_SIZE, NULL, BLINK_TASK_PRIORITY, &blink1);
     xTaskCreate(blink_task, "BlinkThread",
                 BLINK_TASK_STACK_SIZE, NULL, BLINK_TASK_PRIORITY, &blink2);
     xTaskCreate(blink_task, "BlinkThread",
                 BLINK_TASK_STACK_SIZE, NULL, BLINK_TASK_PRIORITY, &blink3);
-    sleep_ms(100);
+    vTaskDelay(100);
     xTaskCreate(main_task, "MainThread",
                 MAIN_TASK_STACK_SIZE, NULL, MAIN_TASK_PRIORITY, &task);
-    
+}
+
+int main( void )
+{
+    stdio_init_all();
+    const char *rtos_name;
+    rtos_name = "FreeRTOS";
+    semaphore = xSemaphoreCreateBinary();
+    xSemaphoreGive(semaphore);
+    TaskHandle_t supervisor;
+    xTaskCreate(supervisor_task, "SupervisorThread",
+                MAIN_TASK_STACK_SIZE, NULL, MAIN_TASK_PRIORITY, &supervisor);
     vTaskStartScheduler();
     return 0;
 }
