@@ -13,7 +13,7 @@ env:
 
 jobs:
   build:
-    runs-on: [self-hosted, linux, x64]
+    runs-on: [self-hosted, ubuntu-latest, x64]
     steps:
       - name: Clean workspace
         run: |
