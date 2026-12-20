@@ -18,7 +18,7 @@ int count = 0;
 bool on = false;
 SemaphoreHandle_t semaphore;
 
-#define MAIN_TASK_PRIORITY      ( tskIDLE_PRIORITY + 2UL ) 
+#define MAIN_TASK_PRIORITY      ( tskIDLE_PRIORITY + 10UL ) 
 #define BLINK_TASK_PRIORITY     ( tskIDLE_PRIORITY + 1UL )
 #define MAIN_TASK_STACK_SIZE configMINIMAL_STACK_SIZE
 #define BLINK_TASK_STACK_SIZE configMINIMAL_STACK_SIZE
@@ -98,7 +98,7 @@ void supervisor_task(__unused void *params){
     // For Activities 0 and 1
     xTaskCreate(low_priority_task, "LowPriorityTask",
                 BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 1UL, NULL);
-    vTaskDelay(1000);
+    vTaskDelay(5000);
     xTaskCreate(medium_priority_task, "MediumPriorityTask",
                 BLINK_TASK_STACK_SIZE, NULL, tskIDLE_PRIORITY + 2UL, NULL);
     xTaskCreate(high_priority_task, "HighPriorityTask",
